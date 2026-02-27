@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Dashboard — HarvestLink</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- Mobile toggle -->
+  <button class="sidebar-mobile-toggle" onclick="toggleSidebar()">
+    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+
+  <!-- ── Sidebar ──────────────────────────────────────── -->
+  <aside class="app-sidebar" id="sidebar">
+    <a href="index.html" class="sidebar-header">
+      <div class="sidebar-brand-icon">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+      </div>
+      <span class="sidebar-brand-name">HarvestLink</span>
+    </a>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Farmer Portal</div>
+
+      <a href="farmer_dashboard.html" class="sidebar-nav-item active">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+        Overview
+      </a>
+      <a href="crop_recommender.html" class="sidebar-nav-item">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+        </svg>
+        Crop AI
+      </a>
+      <a href="price_alert.html" class="sidebar-nav-item">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+        </svg>
+        Price Alerts
+        <span class="sidebar-badge">1</span>
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">K</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="farmerName">Karthik S.</div>
+          <div class="sidebar-user-role" id="farmerDistrict">Salem District</div>
+        </div>
+      </div>
+      <button onclick="logout()" class="sidebar-nav-item" style="color:rgba(248,113,113,.65); margin-top:4px;">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+        </svg>
+        Sign out
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── Main ─────────────────────────────────────────── -->
+  <main class="app-main">
+
+    <!-- Topbar -->
+    <div class="app-topbar">
+      <div class="topbar-breadcrumb">
+        <a href="index.html">HarvestLink</a>
+        <span class="topbar-sep">/</span>
+        <span class="topbar-active">Overview</span>
+      </div>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-weather">
+        <svg width="14" height="14" fill="none" stroke="rgba(255,255,255,.4)" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5" stroke-width="2"/>
+          <path stroke-linecap="round" stroke-width="2" d="M12 2v2m0 16v2M2 12h2m16 0h2"/>
+        </svg>
+        <span class="topbar-weather-loc">Salem</span>
+        <span class="topbar-weather-temp">32°C</span>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="page-content">
+      <div class="page-header-block">
+        <h1 class="page-title">Good morning, Karthik 👋</h1>
+        <p class="page-subtitle">Here's what's happening with your farm today.</p>
+      </div>
+
+      <!-- KPI Row -->
+      <div class="kpi-grid mb-5">
+        <div class="kpi-card" style="--kpi-accent:#22c55e;">
+          <div class="kpi-label"><span class="kpi-label-dot"></span>Recommended Crop</div>
+          <div class="kpi-value">Tomato</div>
+          <div class="kpi-meta kpi-trend-up">↑ 94% confidence</div>
+        </div>
+        <div class="kpi-card" style="--kpi-accent:#60a5fa;">
+          <div class="kpi-label"><span class="kpi-label-dot" style="background:#60a5fa;"></span>Est. Demand</div>
+          <div class="kpi-value">850 kg</div>
+          <div class="kpi-meta kpi-trend-up">↑ 12% this week</div>
+        </div>
+        <div class="kpi-card" style="--kpi-accent:#f87171;">
+          <div class="kpi-label"><span class="kpi-label-dot" style="background:#f87171;"></span>Price Alert</div>
+          <div class="kpi-value">Moderate</div>
+          <div class="kpi-meta kpi-trend-down">↓ Dip expected Oct</div>
+        </div>
+        <div class="kpi-card" style="--kpi-accent:#fbbf24;">
+          <div class="kpi-label"><span class="kpi-label-dot" style="background:#fbbf24;"></span>Market Price</div>
+          <div class="kpi-value">₹45/kg</div>
+          <div class="kpi-meta kpi-trend-up">↑ Trending up</div>
+        </div>
+      </div>
+
+      <!-- Chart + Table -->
+      <div class="grid-2-1">
+
+        <!-- Price Chart -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Tomato Price Trend</div>
+              <div class="card-subtitle">Market price per kg over 4 weeks</div>
+            </div>
+            <span class="badge badge-success">Live</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-wrap">
+              <canvas id="priceTrendChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick actions -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Quick Actions</div>
+          </div>
+          <div class="card-body space-y-3">
+            <a href="crop_recommender.html" class="btn btn-primary w-full">
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+              Get Crop Recommendation
+            </a>
+            <a href="price_alert.html" class="btn btn-secondary w-full">
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+              </svg>
+              View Price Alerts
+            </a>
+
+            <!-- Status widgets -->
+            <div style="padding:14px; background:var(--bg-overlay); border:1px solid var(--border-subtle); border-radius:var(--r-md); margin-top:4px;">
+              <div style="font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--text-tertiary); margin-bottom:12px;">Today's Status</div>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span style="font-size:.82rem; color:var(--text-secondary);">Season</span>
+                  <span class="badge badge-success">Summer</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span style="font-size:.82rem; color:var(--text-secondary);">Soil</span>
+                  <span class="badge badge-neutral">Black Soil</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span style="font-size:.82rem; color:var(--text-secondary);">Water</span>
+                  <span class="badge badge-info">High</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prediction History -->
+      <div class="card mt-4">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Prediction History</div>
+            <div class="card-subtitle">Your recent AI crop recommendations</div>
+          </div>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Recommended Crop</th>
+                <th>Confidence</th>
+                <th>Expected Profit</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="predictionHistory">
+              <tr>
+                <td class="text-muted font-mono">Aug 24, 2024</td>
+                <td><span class="text-brand font-bold">Tomato</span></td>
+                <td><span class="badge badge-success">94%</span></td>
+                <td class="font-mono">₹45,000/ac</td>
+                <td><button class="btn btn-xs btn-secondary">View</button></td>
+              </tr>
+              <tr>
+                <td class="text-muted font-mono">Aug 10, 2024</td>
+                <td><span class="text-brand font-bold">Onion</span></td>
+                <td><span class="badge badge-success">88%</span></td>
+                <td class="font-mono">₹38,000/ac</td>
+                <td><button class="btn btn-xs btn-secondary">View</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /page-content -->
+  </main>
+
+</div><!-- /app-shell -->
+
+<script src="assets/main.js"></script>
+<script>
+  window.onload = () => {
+    updateChart('priceTrendChart', 'Market Price (₹)',
+      ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+      [38, 42, 45, 43]);
+  };
+  function logout() { localStorage.clear(); window.location.href = 'index.html'; }
+  function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Dashboard — HarvestLink</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- Mobile toggle -->
+  <button class="sidebar-mobile-toggle" onclick="toggleSidebar()">
+    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+
+  <!-- ── Sidebar (blue tint for shop role) ───────────────── -->
+  <aside class="app-sidebar" id="sidebar" style="background:#0d1320; border-right-color:rgba(96,165,250,.1);">
+    <a href="index.html" class="sidebar-header" style="text-decoration:none;">
+      <div class="sidebar-brand-icon" style="background:#3b82f6;">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+            d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+        </svg>
+      </div>
+      <span class="sidebar-brand-name">HarvestLink</span>
+    </a>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Shop Portal</div>
+
+      <a href="shop_dashboard.html" class="sidebar-nav-item" style="background:rgba(59,130,246,.12); color:#60a5fa; border:1px solid rgba(59,130,246,.2);">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+        </svg>
+        Inventory &amp; Demand
+      </a>
+      <a href="#" class="sidebar-nav-item">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        Local Suppliers
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);">S</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name">Shop Manager</div>
+          <div class="sidebar-user-role">Salem Market</div>
+        </div>
+      </div>
+      <button onclick="logout()" class="sidebar-nav-item" style="color:rgba(248,113,113,.65); margin-top:4px;">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+        </svg>
+        Sign out
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── Main ─────────────────────────────────────────── -->
+  <main class="app-main">
+
+    <!-- Topbar -->
+    <div class="app-topbar">
+      <div class="topbar-breadcrumb">
+        <a href="index.html">HarvestLink</a>
+        <span class="topbar-sep">/</span>
+        <span class="topbar-active">Shop Dashboard</span>
+      </div>
+      <div class="topbar-spacer"></div>
+      <div class="alert alert-danger" style="padding:7px 14px; border-radius:var(--r-sm); font-size:.78rem;">
+        <svg class="alert-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+        </svg>
+        <div class="alert-content"><h4 style="margin:0;">3 Spoilage Risks</h4></div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="page-content">
+      <div class="page-header-block">
+        <h1 class="page-title">Shop Management</h1>
+        <p class="page-subtitle">Demand forecasting, pricing intelligence &amp; supplier network.</p>
+      </div>
+
+      <!-- KPI Row -->
+      <div class="kpi-grid mb-5">
+        <div class="kpi-card" style="--kpi-accent:#60a5fa;">
+          <div class="kpi-label"><span class="kpi-label-dot" style="background:#60a5fa;"></span>Today's Demand</div>
+          <div class="kpi-value">2,450 kg</div>
+          <div class="kpi-meta kpi-trend-up">↑ vs last week</div>
+        </div>
+        <div class="kpi-card" style="--kpi-accent:#22c55e;">
+          <div class="kpi-label"><span class="kpi-label-dot"></span>Active Suppliers</div>
+          <div class="kpi-value">12</div>
+          <div class="kpi-meta kpi-trend-up">3 new this month</div>
+        </div>
+        <div class="kpi-card" style="--kpi-accent:#f87171;">
+          <div class="kpi-label"><span class="kpi-label-dot" style="background:#f87171;"></span>Spoilage Risks</div>
+          <div class="kpi-value">3</div>
+          <div class="kpi-meta kpi-trend-down">Action needed</div>
+        </div>
+        <div class="kpi-card" style="--kpi-accent:#fbbf24;">
+          <div class="kpi-label"><span class="kpi-label-dot" style="background:#fbbf24;"></span>Avg Margin</div>
+          <div class="kpi-value">18%</div>
+          <div class="kpi-meta kpi-trend-up">↑ 2pts this week</div>
+        </div>
+      </div>
+
+      <!-- Main grid -->
+      <div class="grid-2-1 mb-4">
+
+        <!-- Demand chart -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Weekly Demand Forecast</div>
+              <div class="card-subtitle">Projected kg by day of week</div>
+            </div>
+            <span class="badge badge-info">7-day</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-wrap-lg">
+              <canvas id="shopDemandChart"></canvas>
+            </div>
+          </div>
+          <div class="card-footer flex justify-between items-center">
+            <span style="font-size:.78rem; color:var(--text-tertiary);">Peak: Saturday · 900 kg</span>
+            <button class="btn btn-sm btn-primary">Place Wholesale Order</button>
+          </div>
+        </div>
+
+        <!-- Price Monitor -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Price Monitor</div>
+          </div>
+          <div class="card-body">
+            <div class="space-y-3 mb-4">
+              <div class="price-row">
+                <span class="price-item-name">Onion</span>
+                <span class="price-down">₹40 ↓</span>
+              </div>
+              <div class="price-row">
+                <span class="price-item-name">Tomato</span>
+                <span class="price-up">₹25 ↑</span>
+              </div>
+              <div class="price-row">
+                <span class="price-item-name">Potato</span>
+                <span class="price-flat">₹35 —</span>
+              </div>
+              <div class="price-row">
+                <span class="price-item-name">Beans</span>
+                <span class="price-down">₹60 ↓</span>
+              </div>
+            </div>
+            <div style="padding-top:14px; border-top:1px solid var(--border-subtle);">
+              <div style="font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--text-tertiary); margin-bottom:10px;">Market Signal</div>
+              <div class="alert alert-warning" style="font-size:.8rem;">
+                <svg class="alert-icon" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+                <div class="alert-content">
+                  <h4>Tomato oversupply in Salem</h4>
+                  <p>Price may drop below ₹15 in 48hrs</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Supplier Network -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Nearby Farmer Suppliers</div>
+            <div class="card-subtitle">Within 10km of your location</div>
+          </div>
+          <span class="badge badge-success">3 Available</span>
+        </div>
+        <div class="card-body">
+          <div class="supplier-grid">
+            <div class="supplier-card">
+              <div class="supplier-avatar">K</div>
+              <div>
+                <div class="supplier-name">Karthik S.</div>
+                <div class="supplier-meta">Tomato, Beans · 2km</div>
+              </div>
+            </div>
+            <div class="supplier-card">
+              <div class="supplier-avatar">M</div>
+              <div>
+                <div class="supplier-name">Muthu R.</div>
+                <div class="supplier-meta">Onion, Potato · 5km</div>
+              </div>
+            </div>
+            <div class="supplier-card">
+              <div class="supplier-avatar">R</div>
+              <div>
+                <div class="supplier-name">Ravi V.</div>
+                <div class="supplier-meta">Cabbage · 8km</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-content -->
+  </main>
+
+</div><!-- /app-shell -->
+
+<script src="assets/main.js"></script>
+<script>
+  window.onload = () => {
+    updateChart('shopDemandChart', 'Demand (kg)',
+      ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      [450, 520, 480, 600, 750, 900, 850], 'bar');
+  };
+  function logout() { localStorage.clear(); window.location.href = 'index.html'; }
+  function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+</script>
+</body>
+</html>

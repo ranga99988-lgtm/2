@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Price Alerts — HarvestLink</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <button class="sidebar-mobile-toggle" onclick="toggleSidebar()">
+    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+
+  <aside class="app-sidebar" id="sidebar">
+    <a href="index.html" class="sidebar-header">
+      <div class="sidebar-brand-icon">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+      </div>
+      <span class="sidebar-brand-name">HarvestLink</span>
+    </a>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Farmer Portal</div>
+      <a href="farmer_dashboard.html" class="sidebar-nav-item">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Overview
+      </a>
+      <a href="crop_recommender.html" class="sidebar-nav-item">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        Crop AI
+      </a>
+      <a href="price_alert.html" class="sidebar-nav-item active">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        Price Alerts
+        <span class="sidebar-badge">1</span>
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <button onclick="logout()" class="sidebar-nav-item" style="color:rgba(248,113,113,.65);">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Sign out
+      </button>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <div class="app-topbar">
+      <div class="topbar-breadcrumb">
+        <a href="farmer_dashboard.html">Overview</a>
+        <span class="topbar-sep">/</span>
+        <span class="topbar-active">Price Alerts</span>
+      </div>
+      <div class="topbar-spacer"></div>
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        Live · 2 Crash Risks
+      </div>
+    </div>
+
+    <div class="page-content">
+      <div class="page-header-block">
+        <h1 class="page-title">Price Alert Monitor</h1>
+        <p class="page-subtitle">Real-time market price tracking with AI-powered crash detection for Tamil Nadu markets.</p>
+      </div>
+
+      <!-- KPI row -->
+      <div class="kpi-grid mb-5" style="grid-template-columns:repeat(3,1fr);">
+        <div class="kpi-card" style="--kpi-accent:#f87171;">
+          <div class="kpi-label"><span class="kpi-label-dot" style="background:#f87171;"></span>Crash Risk Items</div>
+          <div class="kpi-value">2</div>
+          <div class="kpi-meta kpi-trend-down">Action recommended</div>
+        </div>
+        <div class="kpi-card" style="--kpi-accent:#fbbf24;">
+          <div class="kpi-label"><span class="kpi-label-dot" style="background:#fbbf24;"></span>Tomato Avg Price</div>
+          <div class="kpi-value">₹24/kg</div>
+          <div class="kpi-meta kpi-trend-up" style="color:var(--red-400);">↑ 15% (oversupply risk)</div>
+        </div>
+        <div class="kpi-card" style="--kpi-accent:#22c55e;">
+          <div class="kpi-label"><span class="kpi-label-dot"></span>Safe Items</div>
+          <div class="kpi-value">4</div>
+          <div class="kpi-meta kpi-trend-up">Stable pricing</div>
+        </div>
+      </div>
+
+      <!-- Main layout -->
+      <div class="grid-3-1" style="grid-template-columns:3fr 2fr;">
+
+        <!-- Market table -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Market Price Monitor</div>
+            <div class="card-subtitle">Live prices across Salem &amp; Madurai</div>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Vegetable</th>
+                  <th style="text-align:center;">Avg Price</th>
+                  <th style="text-align:center;">7d Change</th>
+                  <th style="text-align:center;">Crash Risk</th>
+                </tr>
+              </thead>
+              <tbody id="priceTable">
+                <tr>
+                  <td><span style="font-weight:700; color:var(--text-primary);">Tomato</span></td>
+                  <td style="text-align:center;" class="font-mono">₹24/kg</td>
+                  <td style="text-align:center;" class="price-up">↑ 15%</td>
+                  <td style="text-align:center;"><span class="badge badge-danger">High Risk</span></td>
+                </tr>
+                <tr>
+                  <td><span style="font-weight:700; color:var(--text-primary);">Onion</span></td>
+                  <td style="text-align:center;" class="font-mono">₹42/kg</td>
+                  <td style="text-align:center;" class="price-down">↓ 5%</td>
+                  <td style="text-align:center;"><span class="badge badge-success">Safe</span></td>
+                </tr>
+                <tr>
+                  <td><span style="font-weight:700; color:var(--text-primary);">Beans</span></td>
+                  <td style="text-align:center;" class="font-mono">₹60/kg</td>
+                  <td style="text-align:center;" class="price-flat">— 0%</td>
+                  <td style="text-align:center;"><span class="badge badge-success">Safe</span></td>
+                </tr>
+                <tr>
+                  <td><span style="font-weight:700; color:var(--text-primary);">Potato</span></td>
+                  <td style="text-align:center;" class="font-mono">₹35/kg</td>
+                  <td style="text-align:center;" class="price-down">↓ 3%</td>
+                  <td style="text-align:center;"><span class="badge badge-success">Safe</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sidebar cards -->
+        <div style="display:flex; flex-direction:column; gap:16px;">
+
+          <!-- Crash Alert -->
+          <div class="crash-card">
+            <div class="crash-alert-title">
+              <span class="crash-alert-dot"></span>
+              CRASH ALERT — Tomato
+            </div>
+            <p class="crash-body">Oversupply detected in Salem and Madurai markets. Prices expected to drop below ₹15/kg within 48 hours.</p>
+            <div class="crash-action">
+              <div class="crash-action-label">Recommended Action</div>
+              <div class="crash-action-text">Divert harvest to cold storage or process into puree.</div>
+            </div>
+          </div>
+
+          <!-- Volatility Chart -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Tomato Volatility</div>
+              <span class="badge badge-danger">4-month</span>
+            </div>
+            <div class="card-body">
+              <div class="chart-wrap-sm">
+                <canvas id="volatilityChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/main.js"></script>
+<script>
+  window.onload = () => {
+    updateChart('volatilityChart', 'Price (₹)', ['Oct', 'Nov', 'Dec', 'Jan'], [60, 45, 20, 25]);
+  };
+  function logout() { localStorage.clear(); window.location.href = 'index.html'; }
+  function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+</script>
+</body>
+</html>

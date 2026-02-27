@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HarvestLink — Smart Farming with AI</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <!-- ── Navbar ─────────────────────────────────────────── -->
+  <nav class="landing-nav">
+    <a href="index.html" class="landing-nav-brand">
+      <div class="brand-mark">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+      </div>
+      <span class="brand-wordmark">HarvestLink</span>
+    </a>
+
+    <div class="nav-pill-group">
+      <a href="#features" class="nav-pill-link">Features</a>
+      <a href="#impact" class="nav-pill-link">Impact</a>
+    </div>
+
+    <div class="nav-actions">
+      <a href="farmer_dashboard.html" class="btn-ghost-nav">Farmer Login</a>
+      <a href="shop_dashboard.html" class="btn-solid-nav">Shop Login →</a>
+    </div>
+
+    <button class="nav-mobile-toggle" onclick="toggleMobileNav()">
+      <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- ── Hero ───────────────────────────────────────────── -->
+  <section class="hero" id="hero">
+    <div class="hero-grid-bg"></div>
+
+    <div class="hero-left">
+      <div class="hero-tag anim-fadeup">
+        <span class="hero-tag-dot"></span>
+        Live in 10+ Tamil Nadu Districts
+      </div>
+
+      <h1 class="hero-h1 anim-fadeup anim-d1">
+        The intelligence layer for<br><span class="accent">Tamil Nadu farming</span>
+      </h1>
+
+      <p class="hero-sub anim-fadeup anim-d2">
+        Connect directly with shops, predict crop demand before planting, and prevent food wastage using our ML engine built for Tamil Nadu's agricultural cycles.
+      </p>
+
+      <div class="hero-cta-row anim-fadeup anim-d3">
+        <a href="farmer_dashboard.html" class="btn btn-primary btn-lg">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+          Farmer Dashboard
+        </a>
+        <a href="shop_dashboard.html" class="btn btn-secondary btn-lg">Shop Dashboard</a>
+      </div>
+
+      <div class="hero-stats-row anim-fadeup anim-d4">
+        <div class="hero-stat">
+          <span class="hero-stat-num">5,000+</span>
+          <span class="hero-stat-label">Farmers helped</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">30%</span>
+          <span class="hero-stat-label">Wastage reduced</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">94%</span>
+          <span class="hero-stat-label">Model accuracy</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel: live dashboard preview -->
+    <div class="hero-right">
+      <div class="hero-visual">
+        <div class="hero-visual-bar">
+          <div class="hvb-dot" style="background:#ff5f57;"></div>
+          <div class="hvb-dot" style="background:#febc2e;"></div>
+          <div class="hvb-dot" style="background:#28c840;"></div>
+          <span class="hero-visual-title">harvestlink · farmer dashboard</span>
+        </div>
+        <div class="hero-visual-body">
+          <div class="hero-mini-row">
+            <span class="hero-mini-label">Recommended crop</span>
+            <span class="hero-mini-val">Tomato · 94%</span>
+          </div>
+          <div class="hero-mini-row">
+            <span class="hero-mini-label">Demand forecast (wk)</span>
+            <span class="hero-mini-val">850 kg ↑</span>
+          </div>
+          <div class="hero-mini-row">
+            <span class="hero-mini-label">Market price</span>
+            <span class="hero-mini-val">₹45/kg</span>
+          </div>
+          <div class="hero-mini-row">
+            <span class="hero-mini-label">Price alert status</span>
+            <span style="font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:999px; background:rgba(251,191,36,.1); color:#fbbf24; border:1px solid rgba(251,191,36,.2);">MODERATE</span>
+          </div>
+          <div class="hero-chart-box">
+            <div class="hero-chart-label">Price trend (4 weeks)</div>
+            <div class="hero-bars">
+              <div class="hero-bar" style="height:63%;"></div>
+              <div class="hero-bar mid" style="height:70%;"></div>
+              <div class="hero-bar hi" style="height:75%;"></div>
+              <div class="hero-bar mid" style="height:71%;"></div>
+              <div class="hero-bar" style="height:65%;"></div>
+              <div class="hero-bar mid" style="height:78%;"></div>
+              <div class="hero-bar hi" style="height:100%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features Bento ─────────────────────────────────── -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-eyebrow">Platform Capabilities</div>
+      <h2 class="section-headline">Everything a Tamil Nadu farmer needs</h2>
+      <p class="section-sub">From soil to shelf — our ML engine covers the entire crop lifecycle with real-time intelligence.</p>
+
+      <div class="bento-grid">
+
+        <!-- Big card: Crop AI -->
+        <div class="bento-card bento-c1">
+          <div class="bento-icon bento-icon-green">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h3 class="bento-title">Crop AI Recommender</h3>
+          <p class="bento-desc">Enter your soil type, district, water availability, and season. Our model cross-references live market demand to recommend the highest-yield, highest-demand crop for your specific conditions.</p>
+          <div class="bento-bignum">AI</div>
+        </div>
+
+        <!-- Demand -->
+        <div class="bento-card bento-c2">
+          <div class="bento-icon bento-icon-blue">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
+            </svg>
+          </div>
+          <h3 class="bento-title">Demand Forecast</h3>
+          <p class="bento-desc">Weekly and monthly demand predictions for 20+ vegetables across Tamil Nadu markets.</p>
+        </div>
+
+        <!-- Price Alert -->
+        <div class="bento-card bento-c3">
+          <div class="bento-icon bento-icon-red">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+          </div>
+          <h3 class="bento-title">Price Crash Alert</h3>
+          <p class="bento-desc">48-hour early warning for oversupply events, with actionable diversion strategies.</p>
+        </div>
+
+        <!-- Anti-waste -->
+        <div class="bento-card bento-c4">
+          <div class="bento-icon bento-icon-amber">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+          </div>
+          <h3 class="bento-title">Anti-Waste Engine</h3>
+          <p class="bento-desc">Spoilage risk scoring and circular economy suggestions for excess produce.</p>
+        </div>
+
+        <!-- Direct connect -->
+        <div class="bento-card bento-c5">
+          <div class="bento-icon bento-icon-green">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <h3 class="bento-title">Shop Network</h3>
+          <p class="bento-desc">Direct farmer-to-shop connections — no middlemen, better margins for both sides.</p>
+        </div>
+
+        <!-- Tamil language -->
+        <div class="bento-card bento-c6">
+          <div class="bento-icon bento-icon-blue">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+            </svg>
+          </div>
+          <h3 class="bento-title">Tamil Language</h3>
+          <p class="bento-desc">All recommendations include Tamil summaries. Built for Tamil Nadu farmers first.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats Strip ────────────────────────────────────── -->
+  <section class="stats-strip" id="impact">
+    <div class="stats-strip-inner" style="max-width:1280px; margin:0 auto; padding:0 40px;">
+      <div class="strip-stat">
+        <div class="strip-num">5,000+</div>
+        <div class="strip-label">Farmers helped</div>
+        <div class="strip-badge">↑ Growing</div>
+      </div>
+      <div class="strip-stat">
+        <div class="strip-num">30%</div>
+        <div class="strip-label">Wastage reduced</div>
+        <div class="strip-badge">Goal: 50%</div>
+      </div>
+      <div class="strip-stat">
+        <div class="strip-num">94%</div>
+        <div class="strip-label">ML accuracy</div>
+        <div class="strip-badge">± 2%</div>
+      </div>
+      <div class="strip-stat">
+        <div class="strip-num">10+</div>
+        <div class="strip-label">TN districts</div>
+        <div class="strip-badge">Expanding</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────── -->
+  <footer class="landing-footer">
+    <div class="footer-inner">
+      <a href="index.html" class="footer-brand">
+        <div class="brand-mark" style="width:26px;height:26px;">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </div>
+        <span class="brand-wordmark" style="font-size:.9rem;">HarvestLink</span>
+      </a>
+      <p class="footer-copy">© 2024 HarvestLink Tamil Nadu. Built with AI for sustainable farming.</p>
+      <div class="footer-links">
+        <a href="farmer_dashboard.html" class="footer-link">Farmer Portal</a>
+        <a href="shop_dashboard.html" class="footer-link">Shop Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileNav() {
+      const actions = document.querySelector('.nav-actions');
+      actions.style.display = actions.style.display === 'flex' ? 'none' : 'flex';
+    }
+  </script>
+</body>
+</html>
